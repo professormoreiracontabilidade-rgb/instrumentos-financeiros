@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CPC 48 - Instrumentos Financeiros</title>
+
+<style>
+*{
+  box-sizing:border-box;
+}
+
+body{
+  margin:0;
+  font-family:Arial, Helvetica, sans-serif;
+  background:#2b0000;
+  color:#fff;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  min-height:100vh;
+}
+
+.app{
+  width:100%;
+  max-width:430px;
+  min-height:100vh;
+  background:linear-gradient(180deg,#4b0000,#170000);
+  padding:20px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+}
+
+.card{
+  background:#fff;
+  color:#260000;
+  border-radius:22px;
+  padding:24px;
+  box-shadow:0 0 18px rgba(0,0,0,.35);
+  min-height:72vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+
+h1,h2,h3{
+  color:#7a0000;
+  text-align:center;
+  margin-top:0;
+}
+
+h1{
+  font-size:28px;
+}
+
+h2{
+  font-size:25px;
+}
+
+p,li{
+  font-size:21px;
+  line-height:1.45;
+}
+
+ul{
+  padding-left:25px;
+}
+
+.destaque{
+  background:#ffe6e6;
+  border-left:8px solid #7a0000;
+  padding:12px;
+  border-radius:12px;
+  font-weight:bold;
+}
+
+.valor{
+  color:#8b0000;
+  font-weight:bold;
+}
+
+.nav{
+  display:flex;
+  gap:12px;
+  margin-top:18px;
+}
+
+button{
+  flex:1;
+  border:none;
+  border-radius:16px;
+  padding:16px;
+  font-size:20px;
+  font-weight:bold;
+  cursor:pointer;
+  background:#8b0000;
+  color:white;
+}
+
+button:hover{
+  background:#b30000;
+}
+
+.contador{
+  text-align:center;
+  margin-top:12px;
+  font-size:18px;
+  color:#ffd6d6;
+  font-weight:bold;
+}
+
+footer{
+  text-align:center;
+  font-size:16px;
+  margin-top:15px;
+  color:#ffe6e6;
+  font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+  <div class="card" id="slide"></div>
+
+  <div>
+    <div class="nav">
+      <button onclick="voltar()">⬅ Voltar</button>
+      <button onclick="proximo()">Próxima ➡</button>
+    </div>
+
+    <div class="contador" id="contador"></div>
+
+    <footer>
+      Curso de Contabilidade Professor Moreira<br>
+      WhatsApp: (61) 98532-3574
+    </footer>
+  </div>
+
+</div>
+
+<script>
+const slides = [
+
+`
+<h1>📘 CPC 48</h1>
+<h2>Instrumentos Financeiros</h2>
+<p>Fala, futuro(a) concursado(a)!</p>
+<p>Pega o caderno e a caneta, porque agora você vai aprender o passo a passo definitivo para resolver questões de mensuração de instrumentos financeiros.</p>
+<div class="destaque">A banca geralmente cobra: Valor Aplicado, Taxa de Juros, Valor Justo, BP e DRE.</div>
+`,
+
+`
+<h2>🏆 Os 3 Macetes de Ouro</h2>
+<p>A banca normalmente divide as aplicações em três categorias:</p>
+<ul>
+<li>Custo Amortizado</li>
+<li>Valor Justo por Outros Resultados Abrangentes</li>
+<li>Valor Justo por Resultado</li>
+</ul>
+<p>A pergunta principal é:</p>
+<div class="destaque">O que vai para o Balanço Patrimonial e o que vai para a DRE?</div>
+`,
+
+`
+<h2>1️⃣ Custo Amortizado</h2>
+<p><strong>No Balanço Patrimonial:</strong></p>
+<p class="valor">Valor Inicial + Juros</p>
+<p>O grande macete:</p>
+<div class="destaque">Ignore o Valor Justo!</div>
+<p>A banca coloca o valor justo apenas para confundir.</p>
+`,
+
+`
+<h2>📌 Custo Amortizado na DRE</h2>
+<p>Na Demonstração do Resultado, entra apenas:</p>
+<p class="valor">Juros do período</p>
+<p>Fórmula:</p>
+<div class="destaque">Valor Inicial × Taxa</div>
+<p>Não entra variação do valor justo.</p>
+`,
+
+`
+<h2>2️⃣ VJORA</h2>
+<h3>Valor Justo por Outros Resultados Abrangentes</h3>
+<p><strong>No Balanço Patrimonial:</strong></p>
+<p class="valor">Vai pelo Valor Justo</p>
+<div class="destaque">Pegou o Valor Justo informado? Esse é o valor do Ativo.</div>
+`,
+
+`
+<h2>📌 VJORA na DRE</h2>
+<p>Na DRE, entra apenas:</p>
+<p class="valor">Juros do período</p>
+<p>Fórmula:</p>
+<div class="destaque">Valor Inicial × Taxa</div>
+<p>A variação do valor justo vai para o Patrimônio Líquido, não para a DRE.</p>
+`,
+
+`
+<h2>3️⃣ VJR</h2>
+<h3>Valor Justo por Resultado</h3>
+<p><strong>No Balanço Patrimonial:</strong></p>
+<p class="valor">Vai pelo Valor Justo</p>
+<p><strong>Na DRE:</strong></p>
+<p class="valor">Entra a variação total</p>
+<div class="destaque">Valor Justo Final - Valor Inicial</div>
+`,
+
+`
+<h2>🚀 Exemplo 1</h2>
+<h3>Impacto na DRE</h3>
+<p><strong>VJR:</strong> R$ 500.000 | Valor Justo Final: R$ 510.000</p>
+<p><strong>VJORA:</strong> R$ 1.000.000 | Taxa: 1,5%</p>
+<p><strong>Custo Amortizado:</strong> R$ 600.000 | Taxa: 2%</p>
+<p>A questão quer o total na DRE.</p>
+`,
+
+`
+<h2>✅ Resolução do Exemplo 1</h2>
+<p><strong>VJR:</strong></p>
+<p>510.000 - 500.000 = <span class="valor">R$ 10.000</span></p>
+<p><strong>VJORA:</strong></p>
+<p>1.000.000 × 1,5% = <span class="valor">R$ 15.000</span></p>
+<p><strong>Custo Amortizado:</strong></p>
+<p>600.000 × 2% = <span class="valor">R$ 12.000</span></p>
+<div class="destaque">Total na DRE: R$ 37.000</div>
+`,
+
+`
+<h2>🚀 Exemplo 2</h2>
+<h3>Impacto no Balanço Patrimonial</h3>
+<p><strong>Custo Amortizado:</strong> Inicial R$ 200.000 | Valor Justo R$ 204.000</p>
+<p><strong>VJORA:</strong> Inicial R$ 150.000 | Valor Justo R$ 153.000</p>
+<p><strong>VJR:</strong> Inicial R$ 50.000 | Valor Justo R$ 51.000</p>
+`,
+
+`
+<h2>✅ Resolução do Exemplo 2</h2>
+<p><strong>Custo Amortizado:</strong></p>
+<p>200.000 + 1% = <span class="valor">R$ 202.000</span></p>
+<p><strong>VJORA:</strong></p>
+<p>Vai pelo valor justo: <span class="valor">R$ 153.000</span></p>
+<p><strong>VJR:</strong></p>
+<p>Vai pelo valor justo: <span class="valor">R$ 51.000</span></p>
+`,
+
+`
+<h2>📝 Resumo Final</h2>
+<ul>
+<li><strong>Custo Amortizado:</strong> BP = Custo + Juros. DRE = Só juros.</li>
+<li><strong>VJORA:</strong> BP = Valor Justo. DRE = Só juros.</li>
+<li><strong>VJR:</strong> BP = Valor Justo. DRE = Variação total.</li>
+</ul>
+<div class="destaque">Com esses macetes, você resolve a questão muito mais rápido!</div>
+`,
+
+`
+<h1>🔥 Bora pra aprovação!</h1>
+<p>Agora você já sabe o caminho para resolver questões de mensuração de instrumentos financeiros pelo CPC 48.</p>
+<div class="destaque">Menos conta desnecessária. Mais acerto na prova!</div>
+`
+
+];
+
+let atual = 0;
+
+function mostrarSlide(){
+  document.getElementById("slide").innerHTML = slides[atual];
+  document.getElementById("contador").innerText = 
+  "Tela " + (atual + 1) + " de " + slides.length;
+}
+
+function proximo(){
+  if(atual < slides.length - 1){
+    atual++;
+    mostrarSlide();
+  }
+}
+
+function voltar(){
+  if(atual > 0){
+    atual--;
+    mostrarSlide();
+  }
+}
+
+mostrarSlide();
+</script>
+
+</body>
+</html>
